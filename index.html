@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MT5 Quantum AI — Broker-Synced Terminal</title>
+  <title>MT5 Quantum Prime — Institutional Trading Terminal</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #04060b;
-      --panel: #0a0f1c;
-      --panel-2: #11192b;
-      --panel-3: #18233c;
+      --bg: #03050a;
+      --panel: #090e1a;
+      --panel-2: #101728;
+      --panel-3: #172138;
       --border: rgba(255, 255, 255, 0.08);
       --border-hi: rgba(255, 255, 255, 0.16);
       --text: #f8fafc;
       --muted: #8b9bb4;
       --blue: #3b82f6;
+      --cyan: #06b6d4;
       --buy: #10b981;
       --buy-bright: #34d399;
       --sell: #ef4444;
@@ -43,18 +44,20 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding-bottom: 30px;
+      padding-bottom: 32px;
     }
 
+    /* Premium Header */
     .header {
-      background: linear-gradient(180deg, rgba(17, 25, 43, 0.96), rgba(10, 15, 28, 0.96));
+      background: linear-gradient(180deg, rgba(16, 23, 40, 0.98), rgba(9, 14, 26, 0.98));
       border: 1px solid var(--border-hi);
-      border-radius: 17px;
+      border-radius: 18px;
       padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     }
 
     .brand { display: flex; align-items: center; gap: 10px; }
@@ -63,25 +66,27 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #1d4ed8, #06b6d4, #10b981);
+      background: linear-gradient(135deg, #2563eb, #06b6d4, #10b981);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 13.5px;
       color: #fff;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
       flex-shrink: 0;
     }
 
     .title { font-size: 14.5px; font-weight: 900; display: flex; align-items: center; gap: 6px; }
 
-    .ai-pill {
+    .prime-badge {
       font-size: 9px;
       font-weight: 900;
       padding: 2px 6px;
       border-radius: 6px;
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #05070c;
+      letter-spacing: 0.4px;
     }
 
     .sub { font-size: 10px; color: var(--muted); margin-top: 1px; }
@@ -97,14 +102,16 @@
     .clock-v { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .clock-s { font-size: 9px; color: var(--buy-bright); font-weight: 800; }
 
+    /* Card */
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 17px;
+      border-radius: 18px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .sec-head { display: flex; justify-content: space-between; align-items: center; }
@@ -117,7 +124,7 @@
       color: var(--muted);
     }
 
-    .count-pill {
+    .pill {
       font-size: 10px;
       font-weight: 800;
       padding: 2px 8px;
@@ -127,6 +134,7 @@
       border: 1px solid rgba(59, 130, 246, 0.3);
     }
 
+    /* Categories */
     .cat-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     .cat-strip::-webkit-scrollbar { display: none; }
 
@@ -144,6 +152,7 @@
 
     .cat-btn.active { background: var(--blue); color: #fff; border-color: transparent; }
 
+    /* Search & Fav */
     .search-row { display: flex; gap: 7px; }
     .search-wrap { position: relative; flex: 1; }
 
@@ -201,24 +210,21 @@
       gap: 6px;
     }
 
-    .sync-row {
-      display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
-      gap: 6px;
-    }
+    .sync-row { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 6px; }
 
     .sync-btn {
       background: rgba(245, 158, 11, 0.2);
       border: 1px solid rgba(245, 158, 11, 0.4);
       color: #fcd34d;
       border-radius: 10px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
+    /* Timeframes */
     .tf-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 
     .tf-btn {
@@ -246,12 +252,12 @@
     }
 
     .stage.buy {
-      background: linear-gradient(180deg, rgba(16, 185, 129, 0.18) 0%, rgba(10, 15, 28, 0.97) 100%);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.18) 0%, rgba(9, 14, 26, 0.98) 100%);
       border-color: rgba(16, 185, 129, 0.48);
     }
 
     .stage.sell {
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.18) 0%, rgba(10, 15, 28, 0.97) 100%);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.18) 0%, rgba(9, 14, 26, 0.98) 100%);
       border-color: rgba(239, 68, 68, 0.48);
     }
 
@@ -270,8 +276,8 @@
       flex-shrink: 0;
     }
 
-    .orb.buy { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
-    .orb.sell { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+    .orb.buy { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+    .orb.sell { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
 
     .sig-dir { font-size: 26px; font-weight: 900; line-height: 1.05; }
     .sig-dir.buy { color: var(--buy-bright); }
@@ -280,7 +286,7 @@
     .sig-sub { font-size: 11.5px; color: #dbeafe; margin-top: 3px; font-weight: 600; }
 
     .conf-box {
-      background: rgba(4, 6, 11, 0.58);
+      background: rgba(3, 5, 10, 0.6);
       border: 1px solid var(--border-hi);
       border-radius: 11px;
       padding: 7px 10px;
@@ -295,7 +301,7 @@
     .order-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
 
     .ord-card {
-      background: rgba(4, 6, 11, 0.52);
+      background: rgba(3, 5, 10, 0.55);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 8px 10px;
@@ -318,7 +324,7 @@
     }
 
     .chart-box {
-      background: #060912;
+      background: #050811;
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 7px;
@@ -341,7 +347,7 @@
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 6px 6px;
+      padding: 6px;
       text-align: center;
     }
 
@@ -359,7 +365,10 @@
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #fff;
       cursor: pointer;
+      box-shadow: 0 5px 18px rgba(37, 99, 235, 0.35);
     }
+
+    .btn-primary:active { transform: scale(0.985); }
 
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
@@ -387,8 +396,8 @@
       transform: translateX(-50%);
       background: #1e293b;
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.18);
-      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 15px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -409,8 +418,8 @@
       <div class="brand">
         <div class="logo">MT5</div>
         <div>
-          <div class="title">MT5 Quantum AI <span class="ai-pill">SYNCED</span></div>
-          <div class="sub">Broker Price Calibrated · SL &amp; TP1/TP2/TP3</div>
+          <div class="title">MT5 Quantum <span class="prime-badge">PRIME</span></div>
+          <div class="sub">Zero-Lag Engine · Broker Offset Memory</div>
         </div>
       </div>
       <div class="clock-box">
@@ -422,7 +431,7 @@
     <div class="card">
       <div class="sec-head">
         <span class="lbl">1. MT5 Bazar və Alət Seçimi</span>
-        <span class="count-pill" id="assetCount">0 Alət</span>
+        <span class="pill" id="assetCount">0 Alət</span>
       </div>
 
       <div class="cat-strip" id="catStrip">
@@ -439,20 +448,19 @@
           <input type="text" id="searchInput" placeholder="Axtar: XAUUSD, XAGUSD, US100, BTC, SOL, TON, EURUSD..." autocomplete="off" />
           <button type="button" class="clear-x" id="clearBtn">✕</button>
         </div>
-        <button type="button" class="fav-btn" id="favBtn">☆</button>
+        <button type="button" class="fav-btn" id="favBtn" title="Sevimlilərə əlavə et">☆</button>
       </div>
 
       <select id="symbolSelect"></select>
 
-      <!-- MT5 Broker Exact Price Calibration -->
       <div class="sync-box">
         <div class="sec-head">
-          <span class="lbl" style="color:#fcd34d;">🎯 MT5 Broker Qiyməti (Eyni Rəqəm Üçün)</span>
-          <span style="font-size:10px; color:var(--muted);" id="feedSource">Feed: Avto</span>
+          <span class="lbl" style="color:#fcd34d;">🎯 MT5 Broker Qiyməti (Avto Yaddaş)</span>
+          <span style="font-size:10px; color:var(--muted);" id="feedSource">Feed: Live</span>
         </div>
         <div class="sync-row">
-          <input type="number" id="mt5PriceInput" step="any" placeholder="MT5-dəki qiyməti yaz (məs: 3778.06)" />
-          <button type="button" class="sync-btn" id="clearPriceBtn">Avto Qiymət</button>
+          <input type="number" id="mt5PriceInput" step="any" placeholder="MT5 qiyməti (məs: 3778.06)" />
+          <button type="button" class="sync-btn" id="resetOffsetBtn">Sıfırla</button>
         </div>
       </div>
 
@@ -486,7 +494,6 @@
       </div>
     </div>
 
-    <!-- SIGNAL CARD -->
     <div class="card">
       <div class="stage buy" id="stageBox">
         <div class="stage-top">
@@ -564,7 +571,7 @@
 
       <div class="sec-head">
         <span class="lbl">8 İndikator &amp; Smart Money Analizi</span>
-        <span class="count-pill" id="voteSummary">7/8 Təsdiq</span>
+        <span class="pill" id="voteSummary">7/8 Təsdiq</span>
       </div>
       <div class="matrix-grid" id="matrixGrid"></div>
 
@@ -577,7 +584,7 @@
     </div>
 
     <div class="note">
-      Qeyd: Brokerlərarası spread fərqinə görə MT5 qiymətini yuxarıdakı xanaya yazdıqda SL və TP səviyyələri birbaşa sənin terminal qiymətinə oturur.
+      Texniki analiz və risk hesablamasıdır (EMA, RSI, MACD, Stochastic, CCI, Bollinger, ATR, Swing Structure). Maliyyə zəmanəti deyil.
     </div>
   </div>
 
@@ -607,7 +614,7 @@
       { id: "UK100", name: "UK100 / FTSE100", cat: "indices", digits: 1, pip: 1.0, pipVal: 1.2, base: 8290.0, binance: null, fxPair: null },
       { id: "JPN225", name: "JPN225 / Nikkei 225", cat: "indices", digits: 1, pip: 1.0, pipVal: 0.7, base: 39120.0, binance: null, fxPair: null },
 
-      // Crypto Coins
+      // Crypto Coins (Live Binance Klines)
       { id: "BTCUSD", name: "BTC/USD (Bitcoin)", cat: "crypto", digits: 2, pip: 1.0, pipVal: 1, base: 96500.00, binance: "BTCUSDT", fxPair: null },
       { id: "ETHUSD", name: "ETH/USD (Ethereum)", cat: "crypto", digits: 2, pip: 1.0, pipVal: 1, base: 3420.00, binance: "ETHUSDT", fxPair: null },
       { id: "SOLUSD", name: "SOL/USD (Solana)", cat: "crypto", digits: 2, pip: 0.1, pipVal: 1, base: 225.80, binance: "SOLUSDT", fxPair: null },
@@ -626,7 +633,7 @@
       { id: "SUIUSD", name: "SUI/USD (Sui)", cat: "crypto", digits: 3, pip: 0.001, pipVal: 1, base: 3.850, binance: "SUIUSDT", fxPair: null },
       { id: "PEPEUSD", name: "PEPE/USD (Pepe)", cat: "crypto", digits: 6, pip: 0.000001, pipVal: 1, base: 0.000020, binance: "PEPEUSDT", fxPair: null },
 
-      // Forex Pairs (with real Frankfurter FX feed support)
+      // Forex Pairs (Live FX Rates)
       { id: "EURUSD", name: "EUR/USD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 10, base: 1.05800, binance: "EURUSDT", fxPair: ["EUR", "USD"] },
       { id: "GBPUSD", name: "GBP/USD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 10, base: 1.27400, binance: "GBPUSDT", fxPair: ["GBP", "USD"] },
       { id: "USDJPY", name: "USD/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 150.200, binance: null, fxPair: ["USD", "JPY"] },
@@ -641,11 +648,21 @@
       { id: "USDTRY", name: "USD/TRY", cat: "forex", digits: 3, pip: 0.01, pipVal: 0.3, base: 34.850, binance: null, fxPair: ["USD", "TRY"] }
     ];
 
-    const FAV_KEY = "mt5_synced_favs_v1";
+    const FAV_KEY = "mt5_prime_favs_v1";
+    const OFFSET_KEY = "mt5_prime_offsets_v1";
+    const BAL_KEY = "mt5_prime_balance_v1";
+
     let favs = ["XAUUSD", "XAGUSD", "US100", "BTCUSD", "SOLUSD", "EURUSD"];
+    let offsets = {};
+    let savedBal = 500;
+
     try {
-      const saved = JSON.parse(localStorage.getItem(FAV_KEY) || "null");
-      if (Array.isArray(saved) && saved.length) favs = saved;
+      const f = JSON.parse(localStorage.getItem(FAV_KEY) || "null");
+      if (Array.isArray(f) && f.length) favs = f;
+      const o = JSON.parse(localStorage.getItem(OFFSET_KEY) || "null");
+      if (o && typeof o === "object") offsets = o;
+      const b = parseFloat(localStorage.getItem(BAL_KEY));
+      if (!Number.isNaN(b) && b >= 10) savedBal = b;
     } catch (e) {}
 
     const state = {
@@ -653,13 +670,16 @@
       query: "",
       symbolId: "XAUUSD",
       tf: "M5",
-      customPrices: {}, // per-symbol MT5 broker override
-      signal: null
+      lastRawFeedPrice: null,
+      signal: null,
+      busy: false
     };
 
     const symbolSelect = document.getElementById("symbolSelect");
     const searchInput = document.getElementById("searchInput");
     const mt5PriceInput = document.getElementById("mt5PriceInput");
+    const balanceInput = document.getElementById("balanceInput");
+    balanceInput.value = savedBal;
 
     function showToast(msg) {
       const t = document.getElementById("toastBox");
@@ -709,7 +729,10 @@
       if (!list.some(x => x.id === state.symbolId)) state.symbolId = list[0].id;
       symbolSelect.value = state.symbolId;
 
-      mt5PriceInput.value = state.customPrices[state.symbolId] || "";
+      mt5PriceInput.value = "";
+      mt5PriceInput.placeholder = offsets[state.symbolId] !== undefined
+        ? `Offset aktiv (${offsets[state.symbolId] >= 0 ? "+" : ""}${offsets[state.symbolId]}) · Yeni MT5 qiymət yaz`
+        : "MT5 qiyməti (məs: 3778.06)";
 
       const favBtn = document.getElementById("favBtn");
       const isFav = favs.includes(state.symbolId);
@@ -773,33 +796,23 @@
       return (tps[tps.length - 1] - mean) / (0.015 * md);
     }
 
-    async function fetchRealAnchor(asset) {
-      // 1. If user typed exact MT5 Broker Price, lock to it 100%
-      const manual = parseFloat(state.customPrices[asset.id]);
-      if (!Number.isNaN(manual) && manual > 0) {
-        return { price: manual, source: "MT5 Manual Sync" };
-      }
-
-      // 2. Real Forex FX feed via Frankfurter API
+    async function fetchSpotRate(asset) {
       if (asset.fxPair) {
         try {
           const [from, to] = asset.fxPair;
           const r = await fetch(`https://api.frankfurter.app/latest?from=${from}&to=${to}`);
           if (r.ok) {
-            const data = await r.json();
-            if (data && data.rates && data.rates[to]) {
-              return { price: Number(data.rates[to]), source: "Live FX Spot" };
-            }
+            const d = await r.json();
+            if (d && d.rates && d.rates[to]) return { price: Number(d.rates[to]), label: "FX Spot" };
           }
         } catch (e) {}
       }
-
-      return { price: null, source: "Live Market Feed" };
+      return null;
     }
 
     async function fetchCandles(asset) {
-      const anchor = await fetchRealAnchor(asset);
       let rawCandles = null;
+      let feedName = "Market Feed";
 
       if (asset.binance) {
         const map = { M1: "1m", M5: "5m", M15: "15m", M30: "30m", H1: "1h", H4: "4h", D1: "1d" };
@@ -813,14 +826,20 @@
               l: parseFloat(k[3]),
               c: parseFloat(k[4])
             }));
-            if (parsed.length >= 25) rawCandles = parsed;
+            if (parsed.length >= 25) {
+              rawCandles = parsed;
+              feedName = "Live Klines";
+            }
           }
         } catch (e) {}
       }
 
+      const spot = await fetchSpotRate(asset);
+      if (spot) feedName = spot.label;
+
       if (!rawCandles) {
         rawCandles = [];
-        let p = anchor.price || asset.base;
+        let p = spot ? spot.price : asset.base;
         const step = p * 0.0006;
         const drift = (Math.random() - 0.48) * step * 0.45;
         for (let i = 0; i < 42; i++) {
@@ -833,10 +852,16 @@
         }
       }
 
-      // Shift entire real candle structure cleanly to match exact anchor price (eliminating PAXG vs XAUUSD offset!)
       const lastRaw = rawCandles[rawCandles.length - 1].c;
-      const targetPrice = anchor.price || lastRaw;
+      const baseAnchor = spot ? spot.price : lastRaw;
+      state.lastRawFeedPrice = baseAnchor;
+
+      // Apply persistent MT5 broker offset if saved
+      const savedOffset = typeof offsets[asset.id] === "number" ? offsets[asset.id] : 0;
+      const targetPrice = baseAnchor + savedOffset;
       const delta = targetPrice - lastRaw;
+
+      if (savedOffset !== 0) feedName = "MT5 Synced";
 
       const calibrated = rawCandles.map(c => ({
         o: Number((c.o + delta).toFixed(asset.digits)),
@@ -845,7 +870,7 @@
         c: Number((c.c + delta).toFixed(asset.digits))
       }));
 
-      return { candles: calibrated, source: anchor.source };
+      return { candles: calibrated, feedName };
     }
 
     function drawChart(candles, ema20Arr, sl, tp1, tp2) {
@@ -902,123 +927,130 @@
     }
 
     async function runQuantumEngine() {
-      const asset = MT5_ASSETS.find(a => a.id === state.symbolId) || MT5_ASSETS[0];
-      const balance = Math.max(10, parseFloat(document.getElementById("balanceInput").value) || 500);
-      const riskPct = parseFloat(document.getElementById("riskInput").value) || 0.01;
+      if (state.busy) return;
+      state.busy = true;
 
-      const { candles, source } = await fetchCandles(asset);
-      document.getElementById("feedSource").textContent = `Feed: ${source}`;
+      try {
+        const asset = MT5_ASSETS.find(a => a.id === state.symbolId) || MT5_ASSETS[0];
+        const balance = Math.max(10, parseFloat(balanceInput.value) || 500);
+        const riskPct = parseFloat(document.getElementById("riskInput").value) || 0.01;
 
-      const closes = candles.map(c => c.c);
-      const price = closes[closes.length - 1];
-      const prev = closes[closes.length - 2] || price;
+        const { candles, feedName } = await fetchCandles(asset);
+        document.getElementById("feedSource").textContent = `Feed: ${feedName}`;
 
-      const ema9Arr = ema(closes, 9);
-      const ema20Arr = ema(closes, 20);
-      const ema50Arr = ema(closes, 50);
+        const closes = candles.map(c => c.c);
+        const price = closes[closes.length - 1];
+        const prev = closes[closes.length - 2] || price;
 
-      const e9 = ema9Arr[ema9Arr.length - 1];
-      const e20 = ema20Arr[ema20Arr.length - 1];
-      const e50 = ema50Arr[ema50Arr.length - 1];
-      const macdVal = e9 - e20;
+        const ema9Arr = ema(closes, 9);
+        const ema20Arr = ema(closes, 20);
+        const ema50Arr = ema(closes, 50);
 
-      const rsiVal = rsi(closes, 14);
-      const stochVal = stoch(candles, 14);
-      const cciVal = cci(candles, 20);
-      const atrVal = atr(candles, 14);
+        const e9 = ema9Arr[ema9Arr.length - 1];
+        const e20 = ema20Arr[ema20Arr.length - 1];
+        const e50 = ema50Arr[ema50Arr.length - 1];
+        const macdVal = e9 - e20;
 
-      const sma20 = closes.slice(-20).reduce((a, b) => a + b, 0) / 20;
-      const swingHigh = Math.max(...candles.slice(-14).map(c => c.h));
-      const swingLow = Math.min(...candles.slice(-14).map(c => c.l));
-      const midSwing = (swingHigh + swingLow) / 2;
+        const rsiVal = rsi(closes, 14);
+        const stochVal = stoch(candles, 14);
+        const cciVal = cci(candles, 20);
+        const atrVal = atr(candles, 14);
 
-      const fallbackVote = price >= prev ? "BUY" : "SELL";
+        const sma20 = closes.slice(-20).reduce((a, b) => a + b, 0) / 20;
+        const swingHigh = Math.max(...candles.slice(-14).map(c => c.h));
+        const swingLow = Math.min(...candles.slice(-14).map(c => c.l));
+        const midSwing = (swingHigh + swingLow) / 2;
 
-      const factors = [
-        { name: "EMA 9/21", val: e9 >= e20 ? "Bull" : "Bear", vote: e9 >= e20 ? "BUY" : "SELL" },
-        { name: "EMA 20/50", val: e20 >= e50 ? "Uptrend" : "Downtrend", vote: e20 >= e50 ? "BUY" : "SELL" },
-        { name: "RSI (14)", val: rsiVal.toFixed(1), vote: rsiVal > 50 ? "BUY" : (rsiVal < 50 ? "SELL" : fallbackVote) },
-        { name: "MACD", val: macdVal >= 0 ? "+Bull" : "-Bear", vote: macdVal >= 0 ? "BUY" : "SELL" },
-        { name: "Stochastic", val: `${stochVal.toFixed(0)}%`, vote: stochVal >= 50 ? "BUY" : "SELL" },
-        { name: "CCI (20)", val: cciVal.toFixed(0), vote: cciVal >= 0 ? "BUY" : "SELL" },
-        { name: "Bollinger", val: price >= sma20 ? "Upper" : "Lower", vote: price >= sma20 ? "BUY" : "SELL" },
-        { name: "Swing Zone", val: price >= midSwing ? "Support+" : "Resist-", vote: price >= midSwing ? "BUY" : "SELL" }
-      ];
+        const fallbackVote = price >= prev ? "BUY" : "SELL";
 
-      const buyCount = factors.filter(f => f.vote === "BUY").length;
-      const sellCount = 8 - buyCount;
-      const isBuy = buyCount > sellCount ? true : (sellCount > buyCount ? false : (macdVal >= 0));
-      const winCount = isBuy ? buyCount : sellCount;
-      const confPct = Math.min(96, Math.max(72, Math.round((winCount / 8) * 100)));
+        const factors = [
+          { name: "EMA 9/21", val: e9 >= e20 ? "Bull" : "Bear", vote: e9 >= e20 ? "BUY" : "SELL" },
+          { name: "EMA 20/50", val: e20 >= e50 ? "Uptrend" : "Downtrend", vote: e20 >= e50 ? "BUY" : "SELL" },
+          { name: "RSI (14)", val: rsiVal.toFixed(1), vote: rsiVal > 50 ? "BUY" : (rsiVal < 50 ? "SELL" : fallbackVote) },
+          { name: "MACD", val: macdVal >= 0 ? "+Bull" : "-Bear", vote: macdVal >= 0 ? "BUY" : "SELL" },
+          { name: "Stochastic", val: `${stochVal.toFixed(0)}%`, vote: stochVal >= 50 ? "BUY" : "SELL" },
+          { name: "CCI (20)", val: cciVal.toFixed(0), vote: cciVal >= 0 ? "BUY" : "SELL" },
+          { name: "Bollinger", val: price >= sma20 ? "Upper" : "Lower", vote: price >= sma20 ? "BUY" : "SELL" },
+          { name: "Swing Zone", val: price >= midSwing ? "Support+" : "Resist-", vote: price >= midSwing ? "BUY" : "SELL" }
+        ];
 
-      const tfMult = { M1: 1.0, M5: 1.2, M15: 1.4, M30: 1.6, H1: 1.9, H4: 2.3, D1: 2.8 }[state.tf] || 1.2;
-      const slDist = Math.max(atrVal * tfMult, asset.pip * 10);
-      const tp1Dist = slDist * 1.5;
-      const tp2Dist = slDist * 2.5;
-      const tp3Dist = slDist * 3.5;
+        const buyCount = factors.filter(f => f.vote === "BUY").length;
+        const sellCount = 8 - buyCount;
+        const isBuy = buyCount > sellCount ? true : (sellCount > buyCount ? false : (macdVal >= 0));
+        const winCount = isBuy ? buyCount : sellCount;
+        const confPct = Math.min(96, Math.max(72, Math.round((winCount / 8) * 100)));
 
-      const sl = isBuy ? price - slDist : price + slDist;
-      const tp1 = isBuy ? price + tp1Dist : price - tp1Dist;
-      const tp2 = isBuy ? price + tp2Dist : price - tp2Dist;
-      const tp3 = isBuy ? price + tp3Dist : price - tp3Dist;
+        const tfMult = { M1: 1.0, M5: 1.2, M15: 1.4, M30: 1.6, H1: 1.9, H4: 2.3, D1: 2.8 }[state.tf] || 1.2;
+        const slDist = Math.max(atrVal * tfMult, asset.pip * 10);
+        const tp1Dist = slDist * 1.5;
+        const tp2Dist = slDist * 2.5;
+        const tp3Dist = slDist * 3.5;
 
-      const riskUsd = balance * riskPct;
-      const slPips = Math.max(5, slDist / asset.pip);
-      const lot = Math.max(0.01, Math.min(10.0, Number((riskUsd / (slPips * asset.pipVal)).toFixed(2))));
+        const sl = isBuy ? price - slDist : price + slDist;
+        const tp1 = isBuy ? price + tp1Dist : price - tp1Dist;
+        const tp2 = isBuy ? price + tp2Dist : price - tp2Dist;
+        const tp3 = isBuy ? price + tp3Dist : price - tp3Dist;
 
-      const action = isBuy ? "BUY (AL)" : "SELL (SAT)";
-      const cls = isBuy ? "buy" : "sell";
+        const riskUsd = balance * riskPct;
+        const slPips = Math.max(5, slDist / asset.pip);
+        const lot = Math.max(0.01, Math.min(10.0, Number((riskUsd / (slPips * asset.pipVal)).toFixed(2))));
 
-      const stage = document.getElementById("stageBox");
-      stage.className = `stage ${cls}`;
+        const action = isBuy ? "BUY (AL)" : "SELL (SAT)";
+        const cls = isBuy ? "buy" : "sell";
 
-      const orb = document.getElementById("dirOrb");
-      orb.className = `orb ${cls}`;
-      orb.textContent = isBuy ? "↗" : "↘";
+        const stage = document.getElementById("stageBox");
+        stage.className = `stage ${cls}`;
 
-      const dir = document.getElementById("sigDir");
-      dir.className = `sig-dir ${cls}`;
-      dir.textContent = action;
+        const orb = document.getElementById("dirOrb");
+        orb.className = `orb ${cls}`;
+        orb.textContent = isBuy ? "↗" : "↘";
 
-      document.getElementById("sigSub").textContent = `${asset.name} · ${state.tf} · R:R 1:1.5 → 1:3.5`;
-      document.getElementById("confNum").textContent = `${confPct}%`;
-      document.getElementById("confRank").textContent = confPct >= 85 ? "ÇOX GÜCLÜ" : "GÜCLÜ";
+        const dir = document.getElementById("sigDir");
+        dir.className = `sig-dir ${cls}`;
+        dir.textContent = action;
 
-      document.getElementById("valEntry").textContent = price.toFixed(asset.digits);
-      document.getElementById("valSl").textContent = sl.toFixed(asset.digits);
-      document.getElementById("valTp1").textContent = tp1.toFixed(asset.digits);
-      document.getElementById("valTp2").textContent = tp2.toFixed(asset.digits);
-      document.getElementById("valTp3").textContent = tp3.toFixed(asset.digits);
-      document.getElementById("valLot").textContent = `${lot.toFixed(2)} lot`;
+        document.getElementById("sigSub").textContent = `${asset.name} · ${state.tf} · R:R 1:1.5 → 1:3.5`;
+        document.getElementById("confNum").textContent = `${confPct}%`;
+        document.getElementById("confRank").textContent = confPct >= 85 ? "ÇOX GÜCLÜ" : "GÜCLÜ";
 
-      document.getElementById("atrInfo").textContent = `ATR(14): ${atrVal.toFixed(asset.digits)}`;
-      document.getElementById("voteSummary").textContent = `${winCount}/8 Təsdiq`;
+        document.getElementById("valEntry").textContent = price.toFixed(asset.digits);
+        document.getElementById("valSl").textContent = sl.toFixed(asset.digits);
+        document.getElementById("valTp1").textContent = tp1.toFixed(asset.digits);
+        document.getElementById("valTp2").textContent = tp2.toFixed(asset.digits);
+        document.getElementById("valTp3").textContent = tp3.toFixed(asset.digits);
+        document.getElementById("valLot").textContent = `${lot.toFixed(2)} lot`;
 
-      document.getElementById("matrixGrid").innerHTML = factors.map(f => `
-        <div class="m-chip">
-          <div class="m-k">${f.name}</div>
-          <div class="m-v">${f.val}</div>
-          <div class="m-s" style="color:${f.vote === 'BUY' ? 'var(--buy-bright)' : 'var(--sell-bright)'}">${f.vote}</div>
-        </div>
-      `).join("");
+        document.getElementById("atrInfo").textContent = `ATR(14): ${atrVal.toFixed(asset.digits)}`;
+        document.getElementById("voteSummary").textContent = `${winCount}/8 Təsdiq`;
 
-      drawChart(candles, ema20Arr, sl, tp1, tp2);
+        document.getElementById("matrixGrid").innerHTML = factors.map(f => `
+          <div class="m-chip">
+            <div class="m-k">${f.name}</div>
+            <div class="m-v">${f.val}</div>
+            <div class="m-s" style="color:${f.vote === 'BUY' ? 'var(--buy-bright)' : 'var(--sell-bright)'}">${f.vote}</div>
+          </div>
+        `).join("");
 
-      state.signal = {
-        platform: "MetaTrader 5",
-        symbol: asset.name,
-        timeframe: state.tf,
-        action: isBuy ? "BUY" : "SELL",
-        confidence: `${confPct}%`,
-        entry: price.toFixed(asset.digits),
-        sl: sl.toFixed(asset.digits),
-        tp1: tp1.toFixed(asset.digits),
-        tp2: tp2.toFixed(asset.digits),
-        tp3: tp3.toFixed(asset.digits),
-        lot: lot.toFixed(2)
-      };
+        drawChart(candles, ema20Arr, sl, tp1, tp2);
 
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
+        state.signal = {
+          platform: "MetaTrader 5",
+          symbol: asset.name,
+          timeframe: state.tf,
+          action: isBuy ? "BUY" : "SELL",
+          confidence: `${confPct}%`,
+          entry: price.toFixed(asset.digits),
+          sl: sl.toFixed(asset.digits),
+          tp1: tp1.toFixed(asset.digits),
+          tp2: tp2.toFixed(asset.digits),
+          tp3: tp3.toFixed(asset.digits),
+          lot: lot.toFixed(2)
+        };
+
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
+      } finally {
+        state.busy = false;
+      }
     }
 
     document.querySelectorAll("#catStrip .cat-btn").forEach(btn => {
@@ -1047,17 +1079,25 @@
       syncAssets(true);
     });
 
+    // Save broker offset permanently in localStorage when user enters MT5 price
     mt5PriceInput.addEventListener("change", () => {
-      const v = parseFloat(mt5PriceInput.value);
-      if (!Number.isNaN(v) && v > 0) state.customPrices[state.symbolId] = v;
-      else delete state.customPrices[state.symbolId];
-      runQuantumEngine();
+      const manualPrice = parseFloat(mt5PriceInput.value);
+      const asset = MT5_ASSETS.find(a => a.id === state.symbolId) || MT5_ASSETS[0];
+      if (!Number.isNaN(manualPrice) && manualPrice > 0 && state.lastRawFeedPrice) {
+        const diff = Number((manualPrice - state.lastRawFeedPrice).toFixed(asset.digits));
+        offsets[state.symbolId] = diff;
+        try { localStorage.setItem(OFFSET_KEY, JSON.stringify(offsets)); } catch (e) {}
+        showToast(`MT5 qiyməti yadda saxlanıldı (${manualPrice})`);
+      }
+      syncAssets(true);
     });
 
-    document.getElementById("clearPriceBtn").addEventListener("click", () => {
-      delete state.customPrices[state.symbolId];
+    document.getElementById("resetOffsetBtn").addEventListener("click", () => {
+      delete offsets[state.symbolId];
+      try { localStorage.setItem(OFFSET_KEY, JSON.stringify(offsets)); } catch (e) {}
       mt5PriceInput.value = "";
-      runQuantumEngine();
+      showToast("Avto qiymət bərpa olundu");
+      syncAssets(true);
     });
 
     document.getElementById("favBtn").addEventListener("click", () => {
@@ -1068,7 +1108,12 @@
       syncAssets(false);
     });
 
-    document.getElementById("balanceInput").addEventListener("change", runQuantumEngine);
+    balanceInput.addEventListener("change", () => {
+      const b = Math.max(10, parseFloat(balanceInput.value) || 500);
+      try { localStorage.setItem(BAL_KEY, String(b)); } catch (e) {}
+      runQuantumEngine();
+    });
+
     document.getElementById("riskInput").addEventListener("change", runQuantumEngine);
 
     document.querySelectorAll("#tfRow .tf-btn").forEach(btn => {
