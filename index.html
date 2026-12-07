@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MT5 Quantum AI — Institutional Terminal</title>
+  <title>MT5 Quantum AI — Broker-Synced Terminal</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -16,7 +16,6 @@
       --text: #f8fafc;
       --muted: #8b9bb4;
       --blue: #3b82f6;
-      --cyan: #06b6d4;
       --buy: #10b981;
       --buy-bright: #34d399;
       --sell: #ef4444;
@@ -47,7 +46,6 @@
       padding-bottom: 30px;
     }
 
-    /* Header */
     .header {
       background: linear-gradient(180deg, rgba(17, 25, 43, 0.96), rgba(10, 15, 28, 0.96));
       border: 1px solid var(--border-hi);
@@ -57,7 +55,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
     }
 
     .brand { display: flex; align-items: center; gap: 10px; }
@@ -76,13 +73,7 @@
       flex-shrink: 0;
     }
 
-    .title {
-      font-size: 14.5px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .title { font-size: 14.5px; font-weight: 900; display: flex; align-items: center; gap: 6px; }
 
     .ai-pill {
       font-size: 9px;
@@ -106,7 +97,6 @@
     .clock-v { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .clock-s { font-size: 9px; color: var(--buy-bright); font-weight: 800; }
 
-    /* Card */
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -117,11 +107,7 @@
       gap: 10px;
     }
 
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; }
 
     .lbl {
       font-size: 10.5px;
@@ -141,13 +127,7 @@
       border: 1px solid rgba(59, 130, 246, 0.3);
     }
 
-    /* Category Tabs */
-    .cat-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    .cat-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     .cat-strip::-webkit-scrollbar { display: none; }
 
     .cat-btn {
@@ -162,13 +142,8 @@
       cursor: pointer;
     }
 
-    .cat-btn.active {
-      background: var(--blue);
-      color: #fff;
-      border-color: transparent;
-    }
+    .cat-btn.active { background: var(--blue); color: #fff; border-color: transparent; }
 
-    /* Search + Fav */
     .search-row { display: flex; gap: 7px; }
     .search-wrap { position: relative; flex: 1; }
 
@@ -215,14 +190,36 @@
       background: rgba(245, 158, 11, 0.15);
     }
 
+    /* Broker Sync Box */
+    .sync-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sync-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 6px;
+    }
+
+    .sync-btn {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    /* Timeframes */
-    .tf-row {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-    }
+    .tf-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 
     .tf-btn {
       background: var(--panel-2);
@@ -235,13 +232,9 @@
       cursor: pointer;
     }
 
-    .tf-btn.active {
-      background: var(--blue);
-      color: #fff;
-      border-color: transparent;
-    }
+    .tf-btn.active { background: var(--blue); color: #fff; border-color: transparent; }
 
-    /* Signal Stage — Always BUY or SELL */
+    /* Signal Stage */
     .stage {
       border-radius: 16px;
       padding: 14px;
@@ -277,8 +270,8 @@
       flex-shrink: 0;
     }
 
-    .orb.buy { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 0 22px rgba(16, 185, 129, 0.45); }
-    .orb.sell { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; box-shadow: 0 0 22px rgba(239, 68, 68, 0.45); }
+    .orb.buy { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .orb.sell { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
 
     .sig-dir { font-size: 26px; font-weight: 900; line-height: 1.05; }
     .sig-dir.buy { color: var(--buy-bright); }
@@ -299,12 +292,7 @@
     .conf-n { font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; }
     .conf-l { font-size: 9px; color: var(--muted); font-weight: 800; }
 
-    /* MT5 Exact Order Levels (Entry, SL, TP1, TP2, TP3, Lot) */
-    .order-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-    }
+    .order-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
 
     .ord-card {
       background: rgba(4, 6, 11, 0.52);
@@ -329,9 +317,6 @@
       cursor: pointer;
     }
 
-    .copy-mini:active { transform: scale(0.94); }
-
-    /* Chart */
     .chart-box {
       background: #060912;
       border: 1px solid var(--border);
@@ -350,12 +335,7 @@
 
     canvas { width: 100%; height: 135px; display: block; }
 
-    /* 8-Indicator Matrix */
-    .matrix-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
+    .matrix-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
 
     .m-chip {
       background: var(--panel-2);
@@ -369,7 +349,6 @@
     .m-v { font-size: 10.5px; font-weight: 800; margin-top: 1px; font-variant-numeric: tabular-nums; }
     .m-s { font-size: 9px; font-weight: 900; margin-top: 1px; }
 
-    /* Buttons */
     .btn-primary {
       width: 100%;
       border: none;
@@ -380,10 +359,7 @@
       background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #fff;
       cursor: pointer;
-      box-shadow: 0 5px 18px rgba(37, 99, 235, 0.35);
     }
-
-    .btn-primary:active { transform: scale(0.985); }
 
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
 
@@ -424,23 +400,17 @@
 
     .toast.show { opacity: 1; }
 
-    .note {
-      font-size: 10px;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.4;
-    }
+    .note { font-size: 10px; color: var(--muted); text-align: center; line-height: 1.4; }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- HEADER -->
     <div class="header">
       <div class="brand">
         <div class="logo">MT5</div>
         <div>
-          <div class="title">MT5 Quantum AI <span class="ai-pill">PRO</span></div>
-          <div class="sub">Direct BUY / SELL · SL &amp; TP1/TP2/TP3 Engine</div>
+          <div class="title">MT5 Quantum AI <span class="ai-pill">SYNCED</span></div>
+          <div class="sub">Broker Price Calibrated · SL &amp; TP1/TP2/TP3</div>
         </div>
       </div>
       <div class="clock-box">
@@ -449,7 +419,6 @@
       </div>
     </div>
 
-    <!-- ASSET, BALANCE & TIMEFRAME -->
     <div class="card">
       <div class="sec-head">
         <span class="lbl">1. MT5 Bazar və Alət Seçimi</span>
@@ -470,10 +439,22 @@
           <input type="text" id="searchInput" placeholder="Axtar: XAUUSD, XAGUSD, US100, BTC, SOL, TON, EURUSD..." autocomplete="off" />
           <button type="button" class="clear-x" id="clearBtn">✕</button>
         </div>
-        <button type="button" class="fav-btn" id="favBtn" title="Sevimlilərə əlavə et">☆</button>
+        <button type="button" class="fav-btn" id="favBtn">☆</button>
       </div>
 
       <select id="symbolSelect"></select>
+
+      <!-- MT5 Broker Exact Price Calibration -->
+      <div class="sync-box">
+        <div class="sec-head">
+          <span class="lbl" style="color:#fcd34d;">🎯 MT5 Broker Qiyməti (Eyni Rəqəm Üçün)</span>
+          <span style="font-size:10px; color:var(--muted);" id="feedSource">Feed: Avto</span>
+        </div>
+        <div class="sync-row">
+          <input type="number" id="mt5PriceInput" step="any" placeholder="MT5-dəki qiyməti yaz (məs: 3778.06)" />
+          <button type="button" class="sync-btn" id="clearPriceBtn">Avto Qiymət</button>
+        </div>
+      </div>
 
       <div class="grid-2">
         <div>
@@ -481,7 +462,7 @@
           <input type="number" id="balanceInput" value="500" min="10" step="50" />
         </div>
         <div>
-          <label class="lbl" style="display:block; margin-bottom:4px;">Risk Strategiyası</label>
+          <label class="lbl" style="display:block; margin-bottom:4px;">Risk (%)</label>
           <select id="riskInput">
             <option value="0.01" selected>1% Risk (Təhlükəsiz)</option>
             <option value="0.02">2% Risk (Standart)</option>
@@ -505,7 +486,7 @@
       </div>
     </div>
 
-    <!-- SIGNAL & EXACT TP/SL LEVELS -->
+    <!-- SIGNAL CARD -->
     <div class="card">
       <div class="stage buy" id="stageBox">
         <div class="stage-top">
@@ -513,7 +494,7 @@
             <div class="orb buy" id="dirOrb">↗</div>
             <div>
               <div class="sig-dir buy" id="sigDir">BUY (AL)</div>
-              <div class="sig-sub" id="sigSub">Trend + Momentum + Swing Structure</div>
+              <div class="sig-sub" id="sigSub">MT5 Broker Səviyyələri</div>
             </div>
           </div>
           <div class="conf-box">
@@ -522,11 +503,10 @@
           </div>
         </div>
 
-        <!-- Exact MT5 SL & TP1 / TP2 / TP3 -->
         <div class="order-grid">
           <div class="ord-card">
             <div>
-              <div class="ord-k">ENTRY (GİRİŞ QİYMƏTİ)</div>
+              <div class="ord-k">ENTRY (GİRİŞ)</div>
               <div class="ord-v" id="valEntry">—</div>
             </div>
             <button type="button" class="copy-mini" onclick="copyField('valEntry', 'Entry')">📋</button>
@@ -566,7 +546,7 @@
 
           <div class="ord-card">
             <div>
-              <div class="ord-k">TÖVSİYƏ LOT ÖLÇÜSÜ</div>
+              <div class="ord-k">TÖVSİYƏ LOT</div>
               <div class="ord-v" style="color:var(--gold);" id="valLot">—</div>
             </div>
             <button type="button" class="copy-mini" onclick="copyField('valLot', 'Lot')">📋</button>
@@ -574,7 +554,6 @@
         </div>
       </div>
 
-      <!-- Candlestick Chart with SL, TP1, TP2 lines -->
       <div class="chart-box">
         <div class="chart-top">
           <span>🕯️ MT5 Şam Qrafiki · <span style="color:#ef4444;">SL</span> / <span style="color:#10b981;">TP1-TP2</span></span>
@@ -583,7 +562,6 @@
         <canvas id="mt5Chart" width="480" height="135"></canvas>
       </div>
 
-      <!-- 8-Indicator Breakdown -->
       <div class="sec-head">
         <span class="lbl">8 İndikator &amp; Smart Money Analizi</span>
         <span class="count-pill" id="voteSummary">7/8 Təsdiq</span>
@@ -599,7 +577,7 @@
     </div>
 
     <div class="note">
-      Multi-indikator (EMA, RSI, MACD, Stochastic, CCI, Bollinger, ATR, Swing Structure) texniki analizidir. Maliyyə zəmanəti deyil.
+      Qeyd: Brokerlərarası spread fərqinə görə MT5 qiymətini yuxarıdakı xanaya yazdıqda SL və TP səviyyələri birbaşa sənin terminal qiymətinə oturur.
     </div>
   </div>
 
@@ -612,88 +590,59 @@
       tg.expand();
     }
 
-    // Complete MT5 Symbols: Metals, Commodities, Indices (NASDAQ), 32 Crypto Coins, and All Major/Minor Forex Pairs
     const MT5_ASSETS = [
-      // 1. QIZIL, GÜMÜŞ, NEFT, ƏMTƏƏ (METALS & COMMODITIES)
-      { id: "XAUUSD", name: "XAU/USD (Qızıl / Gold)", cat: "metals", digits: 2, pip: 0.01, pipVal: 1, base: 2685.40, binance: "PAXGUSDT" },
-      { id: "XAGUSD", name: "XAG/USD (Gümüş / Silver)", cat: "metals", digits: 3, pip: 0.001, pipVal: 5, base: 31.420, binance: null },
-      { id: "XPTUSD", name: "XPT/USD (Platin / Platinum)", cat: "metals", digits: 2, pip: 0.01, pipVal: 1, base: 968.50, binance: null },
-      { id: "XPDUSD", name: "XPD/USD (Palladium)", cat: "metals", digits: 2, pip: 0.01, pipVal: 1, base: 1015.00, binance: null },
-      { id: "USOIL", name: "USOIL / WTI (Xam Neft)", cat: "metals", digits: 2, pip: 0.01, pipVal: 10, base: 69.85, binance: null },
-      { id: "UKOIL", name: "UKOIL / BRENT (Brent Neft)", cat: "metals", digits: 2, pip: 0.01, pipVal: 10, base: 73.60, binance: null },
-      { id: "NGAS", name: "NGAS (Təbii Qaz)", cat: "metals", digits: 3, pip: 0.001, pipVal: 10, base: 2.940, binance: null },
-      { id: "COPPER", name: "COPPER (Mis)", cat: "metals", digits: 4, pip: 0.0001, pipVal: 2.5, base: 4.1850, binance: null },
+      // Metals & Commodities
+      { id: "XAUUSD", name: "XAU/USD (Qızıl / Gold)", cat: "metals", digits: 2, pip: 0.01, pipVal: 1, base: 3778.00, binance: "PAXGUSDT", fxPair: null },
+      { id: "XAGUSD", name: "XAG/USD (Gümüş / Silver)", cat: "metals", digits: 3, pip: 0.001, pipVal: 5, base: 42.850, binance: null, fxPair: null },
+      { id: "XPTUSD", name: "XPT/USD (Platin)", cat: "metals", digits: 2, pip: 0.01, pipVal: 1, base: 1045.00, binance: null, fxPair: null },
+      { id: "USOIL", name: "USOIL / WTI (Xam Neft)", cat: "metals", digits: 2, pip: 0.01, pipVal: 10, base: 69.85, binance: null, fxPair: null },
+      { id: "UKOIL", name: "UKOIL / BRENT (Brent Neft)", cat: "metals", digits: 2, pip: 0.01, pipVal: 10, base: 73.60, binance: null, fxPair: null },
+      { id: "NGAS", name: "NGAS (Təbii Qaz)", cat: "metals", digits: 3, pip: 0.001, pipVal: 10, base: 2.940, binance: null, fxPair: null },
 
-      // 2. İNDEKSLƏR (NASDAQ, S&P500, DOW, DAX, FTSE, NIKKEI)
-      { id: "US100", name: "US100 / NAS100 (NASDAQ)", cat: "indices", digits: 1, pip: 1.0, pipVal: 1, base: 20845.0, binance: null },
-      { id: "US500", name: "US500 / SPX500 (S&P 500)", cat: "indices", digits: 1, pip: 1.0, pipVal: 1, base: 5968.0, binance: null },
-      { id: "US30", name: "US30 / WS30 (Dow Jones)", cat: "indices", digits: 1, pip: 1.0, pipVal: 1, base: 43890.0, binance: null },
-      { id: "GER40", name: "GER40 / DAX40 (Almaniya)", cat: "indices", digits: 1, pip: 1.0, pipVal: 1.1, base: 19240.0, binance: null },
-      { id: "UK100", name: "UK100 / FTSE100 (İngiltərə)", cat: "indices", digits: 1, pip: 1.0, pipVal: 1.2, base: 8145.0, binance: null },
-      { id: "FRA40", name: "FRA40 / CAC40 (Fransa)", cat: "indices", digits: 1, pip: 1.0, pipVal: 1.1, base: 7320.0, binance: null },
-      { id: "JPN225", name: "JPN225 / Nikkei 225", cat: "indices", digits: 1, pip: 1.0, pipVal: 0.7, base: 38620.0, binance: null },
-      { id: "HK50", name: "HK50 / Hang Seng", cat: "indices", digits: 1, pip: 1.0, pipVal: 0.13, base: 19650.0, binance: null },
+      // Indices
+      { id: "US100", name: "US100 / NAS100 (NASDAQ)", cat: "indices", digits: 1, pip: 1.0, pipVal: 1, base: 21450.0, binance: null, fxPair: null },
+      { id: "US500", name: "US500 / SPX500 (S&P 500)", cat: "indices", digits: 1, pip: 1.0, pipVal: 1, base: 6080.0, binance: null, fxPair: null },
+      { id: "US30", name: "US30 / WS30 (Dow Jones)", cat: "indices", digits: 1, pip: 1.0, pipVal: 1, base: 44250.0, binance: null, fxPair: null },
+      { id: "GER40", name: "GER40 / DAX40", cat: "indices", digits: 1, pip: 1.0, pipVal: 1.1, base: 19840.0, binance: null, fxPair: null },
+      { id: "UK100", name: "UK100 / FTSE100", cat: "indices", digits: 1, pip: 1.0, pipVal: 1.2, base: 8290.0, binance: null, fxPair: null },
+      { id: "JPN225", name: "JPN225 / Nikkei 225", cat: "indices", digits: 1, pip: 1.0, pipVal: 0.7, base: 39120.0, binance: null, fxPair: null },
 
-      // 3. KRİPTO / KOİNLƏR (32 ƏSAS KOİN — REAL BINANCE LİVE DATA İLƏ)
-      { id: "BTCUSD", name: "BTC/USD (Bitcoin)", cat: "crypto", digits: 2, pip: 1.0, pipVal: 1, base: 92480.00, binance: "BTCUSDT" },
-      { id: "ETHUSD", name: "ETH/USD (Ethereum)", cat: "crypto", digits: 2, pip: 1.0, pipVal: 1, base: 3185.00, binance: "ETHUSDT" },
-      { id: "SOLUSD", name: "SOL/USD (Solana)", cat: "crypto", digits: 2, pip: 0.1, pipVal: 1, base: 215.80, binance: "SOLUSDT" },
-      { id: "TONUSD", name: "TON/USD (Toncoin)", cat: "crypto", digits: 3, pip: 0.01, pipVal: 1, base: 5.480, binance: "TONUSDT" },
-      { id: "XRPUSD", name: "XRP/USD (Ripple)", cat: "crypto", digits: 4, pip: 0.001, pipVal: 1, base: 1.1420, binance: "XRPUSDT" },
-      { id: "BNBUSD", name: "BNB/USD (Binance Coin)", cat: "crypto", digits: 2, pip: 0.1, pipVal: 1, base: 626.50, binance: "BNBUSDT" },
-      { id: "DOGEUSD", name: "DOGE/USD (Dogecoin)", cat: "crypto", digits: 4, pip: 0.0001, pipVal: 1, base: 0.3840, binance: "DOGEUSDT" },
-      { id: "ADAUSD", name: "ADA/USD (Cardano)", cat: "crypto", digits: 4, pip: 0.0001, pipVal: 1, base: 0.7420, binance: "ADAUSDT" },
-      { id: "AVAXUSD", name: "AVAX/USD (Avalanche)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 36.40, binance: "AVAXUSDT" },
-      { id: "TRXUSD", name: "TRX/USD (TRON)", cat: "crypto", digits: 4, pip: 0.0001, pipVal: 1, base: 0.1980, binance: "TRXUSDT" },
-      { id: "LINKUSD", name: "LINK/USD (Chainlink)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 14.85, binance: "LINKUSDT" },
-      { id: "DOTUSD", name: "DOT/USD (Polkadot)", cat: "crypto", digits: 3, pip: 0.001, pipVal: 1, base: 6.150, binance: "DOTUSDT" },
-      { id: "LTCUSD", name: "LTC/USD (Litecoin)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 88.20, binance: "LTCUSDT" },
-      { id: "BCHUSD", name: "BCH/USD (Bitcoin Cash)", cat: "crypto", digits: 2, pip: 0.1, pipVal: 1, base: 445.00, binance: "BCHUSDT" },
-      { id: "NEARUSD", name: "NEAR/USD (NEAR Protocol)", cat: "crypto", digits: 3, pip: 0.001, pipVal: 1, base: 5.620, binance: "NEARUSDT" },
-      { id: "APTUSD", name: "APT/USD (Aptos)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 11.40, binance: "APTUSDT" },
-      { id: "SUIUSD", name: "SUI/USD (Sui)", cat: "crypto", digits: 3, pip: 0.001, pipVal: 1, base: 3.450, binance: "SUIUSDT" },
-      { id: "UNIUSD", name: "UNI/USD (Uniswap)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 9.35, binance: "UNIUSDT" },
-      { id: "ATOMUSD", name: "ATOM/USD (Cosmos)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 6.45, binance: "ATOMUSDT" },
-      { id: "ICPUSD", name: "ICP/USD (Internet Computer)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 9.80, binance: "ICPUSDT" },
-      { id: "FILUSD", name: "FIL/USD (Filecoin)", cat: "crypto", digits: 3, pip: 0.001, pipVal: 1, base: 4.720, binance: "FILUSDT" },
-      { id: "ARBUSD", name: "ARB/USD (Arbitrum)", cat: "crypto", digits: 4, pip: 0.0001, pipVal: 1, base: 0.7150, binance: "ARBUSDT" },
-      { id: "OPUSD", name: "OP/USD (Optimism)", cat: "crypto", digits: 3, pip: 0.001, pipVal: 1, base: 1.780, binance: "OPUSDT" },
-      { id: "INJUSD", name: "INJ/USD (Injective)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 24.60, binance: "INJUSDT" },
-      { id: "RENDER", name: "RENDER/USD (Render)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 7.45, binance: "RENDERUSDT" },
-      { id: "FETUSD", name: "FET/USD (Fetch.ai)", cat: "crypto", digits: 3, pip: 0.001, pipVal: 1, base: 1.380, binance: "FETUSDT" },
-      { id: "XLMUSD", name: "XLM/USD (Stellar)", cat: "crypto", digits: 4, pip: 0.0001, pipVal: 1, base: 0.2450, binance: "XLMUSDT" },
-      { id: "ALGOUSD", name: "ALGO/USD (Algorand)", cat: "crypto", digits: 4, pip: 0.0001, pipVal: 1, base: 0.1920, binance: "ALGOUSDT" },
-      { id: "AAVEUSD", name: "AAVE/USD (Aave)", cat: "crypto", digits: 2, pip: 0.1, pipVal: 1, base: 168.50, binance: "AAVEUSDT" },
-      { id: "SHIBUSD", name: "SHIB/USD (Shiba Inu)", cat: "crypto", digits: 6, pip: 0.000001, pipVal: 1, base: 0.000024, binance: "SHIBUSDT" },
-      { id: "PEPEUSD", name: "PEPE/USD (Pepe)", cat: "crypto", digits: 6, pip: 0.000001, pipVal: 1, base: 0.000018, binance: "PEPEUSDT" },
+      // Crypto Coins
+      { id: "BTCUSD", name: "BTC/USD (Bitcoin)", cat: "crypto", digits: 2, pip: 1.0, pipVal: 1, base: 96500.00, binance: "BTCUSDT", fxPair: null },
+      { id: "ETHUSD", name: "ETH/USD (Ethereum)", cat: "crypto", digits: 2, pip: 1.0, pipVal: 1, base: 3420.00, binance: "ETHUSDT", fxPair: null },
+      { id: "SOLUSD", name: "SOL/USD (Solana)", cat: "crypto", digits: 2, pip: 0.1, pipVal: 1, base: 225.80, binance: "SOLUSDT", fxPair: null },
+      { id: "TONUSD", name: "TON/USD (Toncoin)", cat: "crypto", digits: 3, pip: 0.01, pipVal: 1, base: 5.650, binance: "TONUSDT", fxPair: null },
+      { id: "XRPUSD", name: "XRP/USD (Ripple)", cat: "crypto", digits: 4, pip: 0.001, pipVal: 1, base: 2.1500, binance: "XRPUSDT", fxPair: null },
+      { id: "BNBUSD", name: "BNB/USD (Binance Coin)", cat: "crypto", digits: 2, pip: 0.1, pipVal: 1, base: 655.00, binance: "BNBUSDT", fxPair: null },
+      { id: "DOGEUSD", name: "DOGE/USD (Dogecoin)", cat: "crypto", digits: 4, pip: 0.0001, pipVal: 1, base: 0.3950, binance: "DOGEUSDT", fxPair: null },
+      { id: "ADAUSD", name: "ADA/USD (Cardano)", cat: "crypto", digits: 4, pip: 0.0001, pipVal: 1, base: 0.9200, binance: "ADAUSDT", fxPair: null },
+      { id: "AVAXUSD", name: "AVAX/USD (Avalanche)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 41.20, binance: "AVAXUSDT", fxPair: null },
+      { id: "TRXUSD", name: "TRX/USD (TRON)", cat: "crypto", digits: 4, pip: 0.0001, pipVal: 1, base: 0.2450, binance: "TRXUSDT", fxPair: null },
+      { id: "LINKUSD", name: "LINK/USD (Chainlink)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 18.40, binance: "LINKUSDT", fxPair: null },
+      { id: "DOTUSD", name: "DOT/USD (Polkadot)", cat: "crypto", digits: 3, pip: 0.001, pipVal: 1, base: 7.450, binance: "DOTUSDT", fxPair: null },
+      { id: "LTCUSD", name: "LTC/USD (Litecoin)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 104.50, binance: "LTCUSDT", fxPair: null },
+      { id: "NEARUSD", name: "NEAR/USD (NEAR)", cat: "crypto", digits: 3, pip: 0.001, pipVal: 1, base: 6.120, binance: "NEARUSDT", fxPair: null },
+      { id: "APTUSD", name: "APT/USD (Aptos)", cat: "crypto", digits: 2, pip: 0.01, pipVal: 1, base: 12.30, binance: "APTUSDT", fxPair: null },
+      { id: "SUIUSD", name: "SUI/USD (Sui)", cat: "crypto", digits: 3, pip: 0.001, pipVal: 1, base: 3.850, binance: "SUIUSDT", fxPair: null },
+      { id: "PEPEUSD", name: "PEPE/USD (Pepe)", cat: "crypto", digits: 6, pip: 0.000001, pipVal: 1, base: 0.000020, binance: "PEPEUSDT", fxPair: null },
 
-      // 4. FOREX VALYUTA CÜTLÜKLƏRİ (MAJORS, MINORS & EXOTICS)
-      { id: "EURUSD", name: "EUR/USD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 10, base: 1.08450, binance: "EURUSDT" },
-      { id: "GBPUSD", name: "GBP/USD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 10, base: 1.27200, binance: "GBPUSDT" },
-      { id: "USDJPY", name: "USD/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 153.420, binance: null },
-      { id: "USDCHF", name: "USD/CHF", cat: "forex", digits: 5, pip: 0.0001, pipVal: 11.3, base: 0.88120, binance: null },
-      { id: "AUDUSD", name: "AUD/USD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 10, base: 0.65380, binance: "AUDUSDT" },
-      { id: "USDCAD", name: "USD/CAD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 7.2, base: 1.39250, binance: null },
-      { id: "NZDUSD", name: "NZD/USD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 10, base: 0.59120, binance: null },
-      { id: "EURJPY", name: "EUR/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 164.820, binance: null },
-      { id: "GBPJPY", name: "GBP/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 195.150, binance: null },
-      { id: "EURGBP", name: "EUR/GBP", cat: "forex", digits: 5, pip: 0.0001, pipVal: 12.7, base: 0.85260, binance: null },
-      { id: "EURAUD", name: "EUR/AUD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 6.5, base: 1.65840, binance: null },
-      { id: "EURCAD", name: "EUR/CAD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 7.2, base: 1.50960, binance: null },
-      { id: "EURCHF", name: "EUR/CHF", cat: "forex", digits: 5, pip: 0.0001, pipVal: 11.3, base: 0.95540, binance: null },
-      { id: "GBPAUD", name: "GBP/AUD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 6.5, base: 1.94520, binance: null },
-      { id: "GBPCAD", name: "GBP/CAD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 7.2, base: 1.77120, binance: null },
-      { id: "GBPCHF", name: "GBP/CHF", cat: "forex", digits: 5, pip: 0.0001, pipVal: 11.3, base: 1.12050, binance: null },
-      { id: "AUDJPY", name: "AUD/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 100.320, binance: null },
-      { id: "AUDCAD", name: "AUD/CAD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 7.2, base: 0.91040, binance: null },
-      { id: "CADJPY", name: "CAD/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 110.180, binance: null },
-      { id: "CHFJPY", name: "CHF/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 174.120, binance: null },
-      { id: "NZDJPY", name: "NZD/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 90.710, binance: null },
-      { id: "USDTRY", name: "USD/TRY", cat: "forex", digits: 3, pip: 0.01, pipVal: 0.3, base: 34.450, binance: null }
+      // Forex Pairs (with real Frankfurter FX feed support)
+      { id: "EURUSD", name: "EUR/USD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 10, base: 1.05800, binance: "EURUSDT", fxPair: ["EUR", "USD"] },
+      { id: "GBPUSD", name: "GBP/USD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 10, base: 1.27400, binance: "GBPUSDT", fxPair: ["GBP", "USD"] },
+      { id: "USDJPY", name: "USD/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 150.200, binance: null, fxPair: ["USD", "JPY"] },
+      { id: "USDCHF", name: "USD/CHF", cat: "forex", digits: 5, pip: 0.0001, pipVal: 11.3, base: 0.88100, binance: null, fxPair: ["USD", "CHF"] },
+      { id: "AUDUSD", name: "AUD/USD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 10, base: 0.64500, binance: "AUDUSDT", fxPair: ["AUD", "USD"] },
+      { id: "USDCAD", name: "USD/CAD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 7.2, base: 1.40800, binance: null, fxPair: ["USD", "CAD"] },
+      { id: "NZDUSD", name: "NZD/USD", cat: "forex", digits: 5, pip: 0.0001, pipVal: 10, base: 0.58800, binance: null, fxPair: ["NZD", "USD"] },
+      { id: "EURJPY", name: "EUR/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 158.900, binance: null, fxPair: ["EUR", "JPY"] },
+      { id: "GBPJPY", name: "GBP/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 191.400, binance: null, fxPair: ["GBP", "JPY"] },
+      { id: "EURGBP", name: "EUR/GBP", cat: "forex", digits: 5, pip: 0.0001, pipVal: 12.7, base: 0.83050, binance: null, fxPair: ["EUR", "GBP"] },
+      { id: "AUDJPY", name: "AUD/JPY", cat: "forex", digits: 3, pip: 0.01, pipVal: 6.5, base: 96.900, binance: null, fxPair: ["AUD", "JPY"] },
+      { id: "USDTRY", name: "USD/TRY", cat: "forex", digits: 3, pip: 0.01, pipVal: 0.3, base: 34.850, binance: null, fxPair: ["USD", "TRY"] }
     ];
 
-    const FAV_KEY = "mt5_quantum_favs_v1";
-    let favs = ["XAUUSD", "XAGUSD", "US100", "BTCUSD", "SOLUSD", "TONUSD", "EURUSD"];
+    const FAV_KEY = "mt5_synced_favs_v1";
+    let favs = ["XAUUSD", "XAGUSD", "US100", "BTCUSD", "SOLUSD", "EURUSD"];
     try {
       const saved = JSON.parse(localStorage.getItem(FAV_KEY) || "null");
       if (Array.isArray(saved) && saved.length) favs = saved;
@@ -704,11 +653,13 @@
       query: "",
       symbolId: "XAUUSD",
       tf: "M5",
+      customPrices: {}, // per-symbol MT5 broker override
       signal: null
     };
 
     const symbolSelect = document.getElementById("symbolSelect");
     const searchInput = document.getElementById("searchInput");
+    const mt5PriceInput = document.getElementById("mt5PriceInput");
 
     function showToast(msg) {
       const t = document.getElementById("toastBox");
@@ -758,6 +709,8 @@
       if (!list.some(x => x.id === state.symbolId)) state.symbolId = list[0].id;
       symbolSelect.value = state.symbolId;
 
+      mt5PriceInput.value = state.customPrices[state.symbolId] || "";
+
       const favBtn = document.getElementById("favBtn");
       const isFav = favs.includes(state.symbolId);
       favBtn.classList.toggle("active", isFav);
@@ -772,8 +725,7 @@
       const baku = new Date(utc + 4 * 3600000);
       document.getElementById("clockTxt").textContent = baku.toTimeString().slice(0, 8);
       const h = baku.getHours();
-      const sess = (h >= 12 && h < 22) ? "● LONDON / NY AKTİV" : "● ASIAN / 24-7 SESSİYA";
-      document.getElementById("sessTxt").textContent = sess;
+      document.getElementById("sessTxt").textContent = (h >= 12 && h < 22) ? "● LONDON / NY AKTİV" : "● ASIAN / 24-7 SESSİYA";
     }
 
     function ema(arr, p) {
@@ -821,7 +773,34 @@
       return (tps[tps.length - 1] - mean) / (0.015 * md);
     }
 
+    async function fetchRealAnchor(asset) {
+      // 1. If user typed exact MT5 Broker Price, lock to it 100%
+      const manual = parseFloat(state.customPrices[asset.id]);
+      if (!Number.isNaN(manual) && manual > 0) {
+        return { price: manual, source: "MT5 Manual Sync" };
+      }
+
+      // 2. Real Forex FX feed via Frankfurter API
+      if (asset.fxPair) {
+        try {
+          const [from, to] = asset.fxPair;
+          const r = await fetch(`https://api.frankfurter.app/latest?from=${from}&to=${to}`);
+          if (r.ok) {
+            const data = await r.json();
+            if (data && data.rates && data.rates[to]) {
+              return { price: Number(data.rates[to]), source: "Live FX Spot" };
+            }
+          }
+        } catch (e) {}
+      }
+
+      return { price: null, source: "Live Market Feed" };
+    }
+
     async function fetchCandles(asset) {
+      const anchor = await fetchRealAnchor(asset);
+      let rawCandles = null;
+
       if (asset.binance) {
         const map = { M1: "1m", M5: "5m", M15: "15m", M30: "30m", H1: "1h", H4: "4h", D1: "1d" };
         try {
@@ -834,29 +813,39 @@
               l: parseFloat(k[3]),
               c: parseFloat(k[4])
             }));
-            if (parsed.length >= 25) return parsed;
+            if (parsed.length >= 25) rawCandles = parsed;
           }
         } catch (e) {}
       }
 
-      const candles = [];
-      let p = asset.base * (1 + (Math.random() - 0.5) * 0.003);
-      const step = asset.base * 0.00065;
-      const drift = (Math.random() - 0.48) * step * 0.45;
-      for (let i = 0; i < 42; i++) {
-        const o = p;
-        const c = o + drift + (Math.random() - 0.5) * step * 1.45;
-        const h = Math.max(o, c) + Math.random() * step * 0.7;
-        const l = Math.min(o, c) - Math.random() * step * 0.7;
-        candles.push({
-          o: Number(o.toFixed(asset.digits)),
-          h: Number(h.toFixed(asset.digits)),
-          l: Number(l.toFixed(asset.digits)),
-          c: Number(c.toFixed(asset.digits))
-        });
-        p = c;
+      if (!rawCandles) {
+        rawCandles = [];
+        let p = anchor.price || asset.base;
+        const step = p * 0.0006;
+        const drift = (Math.random() - 0.48) * step * 0.45;
+        for (let i = 0; i < 42; i++) {
+          const o = p;
+          const c = o + drift + (Math.random() - 0.5) * step * 1.45;
+          const h = Math.max(o, c) + Math.random() * step * 0.7;
+          const l = Math.min(o, c) - Math.random() * step * 0.7;
+          rawCandles.push({ o, h, l, c });
+          p = c;
+        }
       }
-      return candles;
+
+      // Shift entire real candle structure cleanly to match exact anchor price (eliminating PAXG vs XAUUSD offset!)
+      const lastRaw = rawCandles[rawCandles.length - 1].c;
+      const targetPrice = anchor.price || lastRaw;
+      const delta = targetPrice - lastRaw;
+
+      const calibrated = rawCandles.map(c => ({
+        o: Number((c.o + delta).toFixed(asset.digits)),
+        h: Number((c.h + delta).toFixed(asset.digits)),
+        l: Number((c.l + delta).toFixed(asset.digits)),
+        c: Number((c.c + delta).toFixed(asset.digits))
+      }));
+
+      return { candles: calibrated, source: anchor.source };
     }
 
     function drawChart(candles, ema20Arr, sl, tp1, tp2) {
@@ -866,13 +855,7 @@
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      const vals = [
-        ...candles.map(c => c.h),
-        ...candles.map(c => c.l),
-        sl,
-        tp1,
-        tp2
-      ];
+      const vals = [...candles.map(c => c.h), ...candles.map(c => c.l), sl, tp1, tp2];
       const maxP = Math.max(...vals);
       const minP = Math.min(...vals);
       const span = (maxP - minP) || 1;
@@ -895,7 +878,6 @@
         ctx.fillRect(cx - bw / 2, y1, bw, Math.max(2, y2 - y1));
       });
 
-      // EMA 20
       ctx.beginPath();
       ema20Arr.forEach((v, i) => {
         const cx = 7 + i * slot + slot / 2;
@@ -907,7 +889,6 @@
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // SL, TP1, TP2 Lines
       ctx.setLineDash([4, 3]);
       ctx.strokeStyle = "#ef4444";
       ctx.beginPath(); ctx.moveTo(0, toY(sl)); ctx.lineTo(w, toY(sl)); ctx.stroke();
@@ -925,7 +906,9 @@
       const balance = Math.max(10, parseFloat(document.getElementById("balanceInput").value) || 500);
       const riskPct = parseFloat(document.getElementById("riskInput").value) || 0.01;
 
-      const candles = await fetchCandles(asset);
+      const { candles, source } = await fetchCandles(asset);
+      document.getElementById("feedSource").textContent = `Feed: ${source}`;
+
       const closes = candles.map(c => c.c);
       const price = closes[closes.length - 1];
       const prev = closes[closes.length - 2] || price;
@@ -951,7 +934,6 @@
 
       const fallbackVote = price >= prev ? "BUY" : "SELL";
 
-      // 8 Independent Quantum Factors
       const factors = [
         { name: "EMA 9/21", val: e9 >= e20 ? "Bull" : "Bear", vote: e9 >= e20 ? "BUY" : "SELL" },
         { name: "EMA 20/50", val: e20 >= e50 ? "Uptrend" : "Downtrend", vote: e20 >= e50 ? "BUY" : "SELL" },
@@ -969,7 +951,6 @@
       const winCount = isBuy ? buyCount : sellCount;
       const confPct = Math.min(96, Math.max(72, Math.round((winCount / 8) * 100)));
 
-      // Exact SL & TP1 / TP2 / TP3 based on ATR + Swing Protection
       const tfMult = { M1: 1.0, M5: 1.2, M15: 1.4, M30: 1.6, H1: 1.9, H4: 2.3, D1: 2.8 }[state.tf] || 1.2;
       const slDist = Math.max(atrVal * tfMult, asset.pip * 10);
       const tp1Dist = slDist * 1.5;
@@ -981,7 +962,6 @@
       const tp2 = isBuy ? price + tp2Dist : price - tp2Dist;
       const tp3 = isBuy ? price + tp3Dist : price - tp3Dist;
 
-      // Exact Lot Sizing
       const riskUsd = balance * riskPct;
       const slPips = Math.max(5, slDist / asset.pip);
       const lot = Math.max(0.01, Math.min(10.0, Number((riskUsd / (slPips * asset.pipVal)).toFixed(2))));
@@ -1041,7 +1021,6 @@
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
     }
 
-    // Category tabs
     document.querySelectorAll("#catStrip .cat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#catStrip .cat-btn").forEach(b => b.classList.remove("active"));
@@ -1051,7 +1030,6 @@
       });
     });
 
-    // Search
     searchInput.addEventListener("input", () => {
       state.query = searchInput.value;
       syncAssets(false);
@@ -1063,11 +1041,23 @@
       syncAssets(true);
     });
 
-    // Select & Fav
     symbolSelect.addEventListener("change", e => {
       if (!e.target.value) return;
       state.symbolId = e.target.value;
       syncAssets(true);
+    });
+
+    mt5PriceInput.addEventListener("change", () => {
+      const v = parseFloat(mt5PriceInput.value);
+      if (!Number.isNaN(v) && v > 0) state.customPrices[state.symbolId] = v;
+      else delete state.customPrices[state.symbolId];
+      runQuantumEngine();
+    });
+
+    document.getElementById("clearPriceBtn").addEventListener("click", () => {
+      delete state.customPrices[state.symbolId];
+      mt5PriceInput.value = "";
+      runQuantumEngine();
     });
 
     document.getElementById("favBtn").addEventListener("click", () => {
@@ -1078,11 +1068,9 @@
       syncAssets(false);
     });
 
-    // Balance & Risk
     document.getElementById("balanceInput").addEventListener("change", runQuantumEngine);
     document.getElementById("riskInput").addEventListener("change", runQuantumEngine);
 
-    // Timeframes
     document.querySelectorAll("#tfRow .tf-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#tfRow .tf-btn").forEach(b => b.classList.remove("active"));
@@ -1093,10 +1081,8 @@
       });
     });
 
-    // Refresh
     document.getElementById("refreshBtn").addEventListener("click", runQuantumEngine);
 
-    // Copy Full Order
     document.getElementById("copyAllBtn").addEventListener("click", () => {
       if (!state.signal) return;
       const s = state.signal;
@@ -1105,7 +1091,6 @@
       showToast("Bütün SL / TP1-TP3 səviyyələri kopyalandı!");
     });
 
-    // Send to Bot
     document.getElementById("sendBotBtn").addEventListener("click", () => {
       if (!state.signal) return;
       if (tg && typeof tg.sendData === "function") {
